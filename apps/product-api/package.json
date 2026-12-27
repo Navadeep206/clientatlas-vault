@@ -1,0 +1,43 @@
+{
+  "name": "@clientatlas/product-api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:integration:db": "vitest run --config vitest.integration.config.ts tests/integration/tenancy.test.ts",
+    "measure:retrieval": "vitest run --config vitest.measure.config.ts",
+    "start:e2e": "next build && next start --port 3100",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@clientatlas/contracts": "workspace:*",
+    "@clientatlas/database": "workspace:*",
+    "@supabase/supabase-js": "^2.112.0",
+    "drizzle-orm": "^0.45.2",
+    "jose": "^6.1.0",
+    "next": "16.3.0",
+    "postgres": "^3.4.7",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@clientatlas/worker": "workspace:*",
+    "@playwright/test": "^1.62.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.0",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@clientatlas/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./queue": "./src/queue.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node src/migrate.ts",
+    "db:storage-policies": "docker exec -i supabase_db_clientatlas psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -f - < ../../supabase/storage-policies.sql",
+    "db:setup": "pnpm run db:migrate && pnpm run db:storage-policies",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.2",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@clientatlas/config": "workspace:*",
+    "@types/node": "^20.19.9",
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.9.3"
+  }
+}

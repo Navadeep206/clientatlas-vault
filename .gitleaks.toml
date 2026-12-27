@@ -1,0 +1,37 @@
+# Secret scanning configuration.
+#
+# The default rules are kept in full and extended, not replaced. The only
+# change is one path allowlist, and it is narrow on purpose.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = """
+One exemption, and it is content-based rather than path-based.
+
+The GitLab Handbook corpus under evals/datasets/*/source also produces
+findings — documentation examples in third-party text that cannot be edited,
+since the provenance manifest pins those files byte for byte. Those are accepted
+individually by fingerprint in .gitleaksignore, six of them, so a seventh
+finding in the same directory still fails the build. An earlier version of this
+file allowlisted the whole directory by path, which would have swallowed a real
+secret added there later.
+"""
+
+# The Supabase local-stack demo tokens.
+#
+# Matched by their payload rather than by file, so the exemption is as narrow
+# as the fact it encodes: a JWT whose claims begin {"iss":"supabase-demo" is
+# the anon/service_role pair Supabase publishes in its own documentation. They
+# are byte-identical on every machine that has ever run `supabase start`, they
+# are signed with a secret that is equally public, and they authenticate to
+# nothing but 127.0.0.1.
+#
+# They appear in .env.example, where an example needs a value that works, and
+# in the history of .github/workflows/ci.yml, where CI used them before it
+# learned to read credentials from the stack it starts.
+#
+# Any other JWT — including a real Supabase project token, which carries a
+# different issuer — still fails the scan.
+regexes = ['''eyJpc3MiOiJzdXBhYmFzZS1kZW1v''']
